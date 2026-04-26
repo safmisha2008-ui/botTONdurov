@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Мой TON Tapper</title>
+    <style>
+        body { font-family: Arial; text-align: center; background: #000; color: #fff; }
+        #coin { font-size: 150px; cursor: pointer; transition: transform 0.1s; }
+        #coin:active { transform: scale(0.9); }
+        #score { font-size: 30px; margin: 20px; }
+    </style>
+</head>
+<body>
+    <h1>TON Tapper by Миша</h1>
+    <div id="coin">💎</div>  <!-- Можно заменить на картинку TON или свой рисунок -->
+    <div id="score">Очки: 0</div>
+    <button onclick="buyUpgrade()">Купить улучшение (100 очков)</button>
+
+    <script>
+        let score = 0;
+        let upgradeLevel = 0;
+
+        const coin = document.getElementById('coin');
+        const scoreDisplay = document.getElementById('score');
+
+        coin.addEventListener('click', () => {
+            score += 1 + upgradeLevel;  // каждый тап даёт больше с улучшениями
+            scoreDisplay.textContent = Очки: ${score};
+            
+            // Простая анимация
+            coin.style.transform = 'scale(1.2)';
+            setTimeout(() => coin.style.transform = 'scale(1)', 100);
+        });
+
+        function buyUpgrade() {
+            if (score >= 100) {
+                score -= 100;
+                upgradeLevel++;
+                scoreDisplay.textContent = Очки: ${score};
+                alert(`Улучшение куплено! Теперь тап даёт +${upgradeLevel}`);
+            } else {
+                alert('Недостаточно очков!');
+            }
+        }
+
+        // Сохранение прогресса в localStorage (пока без TON)
+        setInterval(() => {
+            localStorage.setItem('tonTapperScore', score);
+        }, 5000);
+    </script>
+</body>
+</html>
